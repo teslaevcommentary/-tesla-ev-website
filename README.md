@@ -12,7 +12,7 @@ This is a responsive independent vehicle-enquiry website starter. It is not an o
 
 ## Before deploying
 1. Review the brand name and obtain appropriate clearance. The provisional name "TESLA EV" may create trademark or affiliation confusion. Do not use Tesla's official logo, proprietary wordmark or official site design.
-2. Review all imagery and confirm that each image is licensed for your intended commercial use. The current Unsplash image URLs are illustrative and should be checked/replaced with verified licensed assets before launch.
+2. Review the vehicle photo credits below the gallery and confirm the licenses suit your intended use.
 3. Update the privacy notice and terms with the actual legal business identity, country, data retention period, governing law and required consumer disclosures.
 4. Confirm you have the legal right and actual ability to source, sell or arrange the vehicles you advertise. Do not imply stock, authorization, financing or delivery guarantees that you cannot substantiate.
 
@@ -30,7 +30,7 @@ The website uses a Netlify Function and Resend. Form submissions will NOT send e
 6. Trigger a new deploy after setting environment variables.
 7. Submit a real test enquiry using an email address you control. Confirm both the business notification and customer acknowledgement arrive. Check spam/junk too.
 
-The function sends two emails after the provider accepts each request. Delivery to an inbox is still subject to the email provider and recipient mail filtering. The one-business-hour response wording is an operational target, not an automated guarantee that a human reply will occur.
+The function sends the business notification first, then attempts the customer acknowledgement. If the acknowledgement fails after the business notification is accepted, the form confirms receipt and explains that the customer does not need to submit again. If email is not configured, the form shows that the enquiry was not sent and keeps the entered details. Provider acceptance does not guarantee inbox delivery, and the one-business-hour response is an operational target.
 
 ## Deploy to Netlify
 1. Extract the ZIP.
@@ -45,6 +45,6 @@ The function sends two emails after the provider accepts each request. Delivery 
 ## Important limitations
 - This project does not process payments, reserve vehicles, calculate quotations or confirm inventory.
 - No card, bank, PIN or password information is requested.
-- Vehicle images are illustrative, not verified representations of each exact trim/model.
+- Vehicle images show the listed models and are illustrative of trim, colour and options.
 - A real 3D configurator is not included; the website currently provides 2D image-led vehicle cards and form selections. A 3D viewer requires separately licensed 3D assets and implementation.
 - Add rate limiting / abuse monitoring at the edge or through a suitable provider before significant public traffic.

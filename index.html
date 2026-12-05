@@ -58,27 +58,31 @@
         </div>
         <div class="vehicle-grid">
           <article class="vehicle-card">
-            <div class="vehicle-image model-3"></div>
+            <img class="vehicle-image" src="/assets/vehicles/model-3.webp" alt="Red Tesla Model 3" width="1280" height="720" loading="lazy">
             <div class="vehicle-meta"><span>SEDAN</span><span>01 / 04</span></div>
             <div class="vehicle-title"><h3>Model 3</h3><button class="select-model" data-model="Model 3">Select model <span>↗</span></button></div>
           </article>
           <article class="vehicle-card">
-            <div class="vehicle-image model-y"></div>
+            <img class="vehicle-image" src="/assets/vehicles/model-y.webp" alt="White Tesla Model Y" width="1280" height="823" loading="lazy">
             <div class="vehicle-meta"><span> SUV</span><span>02 / 04</span></div>
             <div class="vehicle-title"><h3>Model Y</h3><button class="select-model" data-model="Model Y">Select model <span>↗</span></button></div>
           </article>
           <article class="vehicle-card">
-            <div class="vehicle-image model-s"></div>
+            <img class="vehicle-image" src="/assets/vehicles/model-s.webp" alt="White Tesla Model S Plaid" width="1280" height="960" loading="lazy">
             <div class="vehicle-meta"><span>PREMIUM SEDAN</span><span>03 / 04</span></div>
             <div class="vehicle-title"><h3>Model S</h3><button class="select-model" data-model="Model S">Select model <span>↗</span></button></div>
           </article>
           <article class="vehicle-card">
-            <div class="vehicle-image cybertruck"></div>
+            <img class="vehicle-image" src="/assets/vehicles/cybertruck.webp" alt="Stainless steel Tesla Cybertruck" width="1280" height="738" loading="lazy">
             <div class="vehicle-meta"><span>UTILITY</span><span>04 / 04</span></div>
             <div class="vehicle-title"><h3>Cybertruck</h3><button class="select-model" data-model="Cybertruck">Select model <span>↗</span></button></div>
           </article>
         </div>
         <p class="image-note">Vehicle imagery is illustrative. Exact vehicle configuration and availability must be confirmed individually.</p>
+        <details class="image-note">
+          <summary>Photo credits</summary>
+          <p><a href="https://commons.wikimedia.org/wiki/File:2023_Tesla_Model_3_Highland_Long_Range_AWD.jpg">Model 3 by Chanokchon</a> and <a href="https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_Y_Long_Range,_front_left,_07-28-2024.jpg">Model Y by Ethan Llamas</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). <a href="https://commons.wikimedia.org/wiki/File:21_Tesla_Model_S_Plaid.jpg">Model S by HJUdall</a> and <a href="https://commons.wikimedia.org/wiki/File:2024_Tesla_Cybertruck,_front_left,_07-27-2024.jpg">Cybertruck by Cutlass</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>). <a href="https://unsplash.com/photos/white-tesla-vehicle-on-road-_8n2sP9xyao">Hero Model 3 photo by Charlie Deets</a> (Unsplash). Photos resized, converted to WebP and cropped to fit their frames.</p>
+        </details>
       </div>
     </section>
 
@@ -115,8 +119,7 @@
           <div class="contact-detail"><span>RESPONSE TIME</span><p>We aim to respond within one business hour during business hours. If you don’t see our reply, please check your spam or junk folder.</p></div>
         </div>
 
-        <form id="vehicle-enquiry" class="enquiry-form" novalidate>
-          <input type="hidden" name="form_source" value="TESLA EV website">
+        <form id="vehicle-enquiry" class="enquiry-form" method="post" novalidate>
           <div class="form-step-title"><span>01</span><div><h3>Your vehicle</h3><p>Choose the details you have in mind.</p></div></div>
           <div class="field-grid">
             <label class="field"><span>Vehicle model <b>*</b></span>
