@@ -37,10 +37,14 @@ form.addEventListener("submit", async (event) => {
   statusBox.className = "form-status";
   statusBox.textContent = "";
 
+  const nameInput = form.elements.namedItem("full_name");
+  const emailInput = form.elements.namedItem("email");
+  nameInput.value = nameInput.value.trim();
+  emailInput.value = emailInput.value.trim();
   if (!form.reportValidity()) return;
 
   const data = Object.fromEntries(new FormData(form).entries());
-  if (data.website) return; // Honeypot spam trap
+  const fallbackMessage = "We couldn't confirm that your enquiry was sent. Please try again later.";
 
   submitButton.disabled = true;
   submitButton.innerHTML = "Sending enquiry…";
@@ -51,16 +55,20 @@ form.addEventListener("submit", async (event) => {
       body: JSON.stringify(data)
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.message || "We could not send your enquiry. Please try again.");
+    if (!response.ok || result.success !== true) {
+      statusBox.className = "form-status error";
+      statusBox.textContent = result.message || fallbackMessage;
+      return;
+    }
     statusBox.className = "form-status success";
-    statusBox.innerHTML = "<strong>Your enquiry has been received.</strong><br>Thank you. We’ll review your preferences and aim to respond within one business hour during business hours. If you don’t see our reply, please check your spam or junk folder.";
+    statusBox.textContent = result.message;
     form.reset();
-    statusBox.scrollIntoView({behavior:"smooth",block:"center"});
-  } catch (error) {
+  } catch {
     statusBox.className = "form-status error";
-    statusBox.textContent = error.message || "Something went wrong. Please try again later.";
+    statusBox.textContent = fallbackMessage;
   } finally {
     submitButton.disabled = false;
     submitButton.innerHTML = 'Submit vehicle enquiry <span>↗</span>';
+    statusBox.scrollIntoView({behavior:"smooth",block:"center"});
   }
 });
